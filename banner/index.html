@@ -38,6 +38,7 @@ html,body{height:100%;overflow:hidden;background:#111}
 .cc-kw{white-space:nowrap;font-size:14px!important;line-height:1.7!important}
 .cc-tr{margin-top:14px!important;flex-direction:row-reverse}.cc-lb{flex-direction:row-reverse}.cc-dim{left:0!important;right:auto!important;border-radius:4px 0 0 4px!important}.cc-lb{margin-top:8px!important;font-size:11px!important}
 .sun{transform-origin:50% 50%}
+html.mob .hero-in .wrap{grid-template-columns:1fr!important;row-gap:48px!important}html.mob .cc{width:100%}
 .cc-x{opacity:var(--po,1)}.cc-x.fade{opacity:0}.cc-tr,.cc-lb{opacity:var(--po,1)}
 </style>
 </head>
@@ -222,12 +223,16 @@ function capTop(){const cs=getComputedStyle(nb),fs=parseFloat(cs.fontSize),cx=do
 function fitPanel(){const lp=document.querySelector('#nameBlk>p:last-of-type'),nbk=$('nameBlk');
   const top=nbk.offsetTop+capTop(),bot=nbk.offsetTop+lp.offsetTop+lp.offsetHeight;
   cc.style.height=Math.max(220,bot-top)+'px';}
-function fit(){oInk();fitPanel();const W=innerWidth,Hh=innerHeight,bx=W*.023,bw=W*(.981-.023),by0=Hh*.35,bh=Hh*(.93-.35);
-  hin.style.width='1760px';fitPanel();let h=hin.offsetHeight,s=bh/h,sw=bw/s;
-  if(sw<1300){sw=1300;s=bw/1300;}
-  hin.style.width=sw+'px';fitPanel();h=hin.offsetHeight;s=Math.min(s,bh/h);
-  {const pw=(W*(.981-.5))/s;hin.style.setProperty('--pw',pw+'px');cc.style.setProperty('--pw',pw+'px');}
-  document.documentElement.style.setProperty('--s',s);hin.style.transform=`translate(${bx+(bw-sw*s)/2}px,${by0+bh-h*s}px) scale(${s})`;G.S=s;
+function fit(){oInk();const W=innerWidth,Hh=innerHeight,mob=W/Hh<1.6,R=document.documentElement;R.classList.toggle('mob',mob);let s,h,sw,tx,ty;
+  if(mob){sw=760;hin.style.width=sw+'px';hin.style.setProperty('--pw','100%');cc.style.setProperty('--pw','100%');cc.style.height='270px';
+    h=hin.offsetHeight;s=Math.min((W*.88)/sw,(Hh*.62)/h);tx=(W-sw*s)/2;ty=Hh*.95-h*s;}
+  else{const bx=W*.023,bw=W*(.981-.023),by0=Hh*.35,bh=Hh*(.93-.35);
+    hin.style.width='1760px';fitPanel();h=hin.offsetHeight;s=bh/h;sw=bw/s;
+    if(sw<1300){sw=1300;s=bw/1300;}
+    hin.style.width=sw+'px';fitPanel();h=hin.offsetHeight;s=Math.min(s,bh/h);
+    {const pw=(W*(.981-.5))/s;hin.style.setProperty('--pw',pw+'px');cc.style.setProperty('--pw',pw+'px');}
+    tx=bx+(bw-sw*s)/2;ty=by0+bh-h*s;}
+  R.style.setProperty('--s',s);hin.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;G.S=s;
   const el={n1:document.querySelector('.name .n1'),nO:$('nO'),n1b:document.querySelector('.name .n1b')};
   G.H=hero.getBoundingClientRect();G.B=hl.getBoundingClientRect();G.C=cc.getBoundingClientRect();G.O=el.nO.getBoundingClientRect();G.KB=document.querySelector('.name .n2').getBoundingClientRect().top+OI.fa*s;G.el=el;G.sp={n1:el.n1.getBoundingClientRect(),nO:G.O,n1b:el.n1b.getBoundingClientRect()};}
 fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
