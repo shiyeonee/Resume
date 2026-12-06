@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career Timeline — SHIYEON BAEK</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* transparent: sits on Notion light or dark. Mid-tone ink reads on both; colour scheme fine-tunes it */
+:root{--ink:#7E7C79;--sub:#8A8A8A;--stem:#8C8C8C;--acc:#BF8038;--accs:#F0BA70;--pt:#C6A470;--prf:rgba(140,146,180,.2);--prs:#8A8CA8;
+ --c0:#9476CE;--c1:#628ECE;--c2:#CEA05C;--gold:#DE9840}
+@media (prefers-color-scheme:dark){:root{--ink:#A3A09A;--sub:#8F8D89;--stem:#6E6C69;--acc:#E0A050;--prf:rgba(150,156,200,.14);--prs:#8E90AE}}
+@media (prefers-color-scheme:light){:root{--ink:#6F6D69;--sub:#86847F;--stem:#A8A6A2;--acc:#B5762E;--prf:rgba(140,146,180,.16);--prs:#8C8EA8}}
+html,body{margin:0;height:100%;background:transparent;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+svg{display:block;width:100%;height:100%;max-height:100vh}
+.t{font:700 26px 'Space Grotesk','Noto Sans KR',sans-serif;letter-spacing:.06em;fill:var(--ink)}
+.s{font:500 15.5px 'Noto Sans KR',sans-serif;fill:var(--sub);letter-spacing:-.01em}
+.lead .t{fill:url(#shine)}.lead .s{fill:var(--acc)}
+.stem{stroke:var(--stem);stroke-width:1.3}.stemdot{fill:var(--stem)}
+.lead .stem{stroke:var(--gold)}.lead .stemdot{fill:var(--gold)}
+.pt{fill:var(--pt)}
+</style>
+</head>
+<body>
+<svg id="sv" viewBox="0 0 1500 360" preserveAspectRatio="xMidYMid meet" role="img"
+ aria-label="커리어 타임라인: FOUNDATION, REFINEMENT, DEVELOPMENT 세 단계의 빛이 각자의 선으로 TRANSITION 프리즘에 모이고, 하나의 빛줄기가 되어 LEADERSHIP으로 향함">
+<defs>
+ <radialGradient id="gS"><stop offset="0" stop-color="#D6A05A" stop-opacity=".55"/><stop offset="1" stop-color="#D6A05A" stop-opacity="0"/></radialGradient>
+ <radialGradient id="gB"><stop offset="0" stop-color="#DC9640" stop-opacity=".5"/><stop offset=".45" stop-color="#DC9640" stop-opacity=".16"/><stop offset="1" stop-color="#DC9640" stop-opacity="0"/></radialGradient>
+ <radialGradient id="gP"><stop offset="0" stop-color="#AAA0D2" stop-opacity=".38"/><stop offset="1" stop-color="#AAA0D2" stop-opacity="0"/></radialGradient>
+ <linearGradient id="l0" gradientUnits="userSpaceOnUse" x1="154" y1="0" x2="1028" y2="0"><stop offset="0" style="stop-color:var(--c0);stop-opacity:.7"/><stop offset=".8" style="stop-color:var(--c0)"/><stop offset="1" stop-color="#D6A05A"/></linearGradient>
+ <linearGradient id="l1" gradientUnits="userSpaceOnUse" x1="429" y1="0" x2="1028" y2="0"><stop offset="0" style="stop-color:var(--c1);stop-opacity:.7"/><stop offset=".75" style="stop-color:var(--c1)"/><stop offset="1" stop-color="#D6A05A"/></linearGradient>
+ <linearGradient id="l2" gradientUnits="userSpaceOnUse" x1="699" y1="0" x2="1028" y2="0"><stop offset="0" style="stop-color:var(--c2);stop-opacity:.75"/><stop offset="1" stop-color="#DA9C52"/></linearGradient>
+ <linearGradient id="shine" gradientUnits="userSpaceOnUse" x1="1180" y1="0" x2="1500" y2="0">
+  <stop offset="0" style="stop-color:var(--acc)"/><stop id="sh0" offset="0" style="stop-color:var(--acc)"/><stop id="sh1" offset="0" style="stop-color:var(--accs)"/><stop id="sh2" offset="0" style="stop-color:var(--acc)"/><stop offset="1" style="stop-color:var(--acc)"/></linearGradient>
+ <filter id="bloom" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+
+<!-- prism: always in place -->
+<polygon points="1016,22 956,146 1076,146" style="fill:var(--prf);stroke:var(--prs)" stroke-width="2" stroke-linejoin="round"/>
+<circle id="pglow" cx="1022" cy="100" r="80" fill="url(#gP)" opacity="0"/>
+
+<g id="anim">
+ <!-- stems -->
+ <g id="stems"></g>
+ <!-- bloom copy + crisp lines -->
+ <g filter="url(#bloom)" opacity=".7" fill="none" stroke-linecap="round" id="blm"></g>
+ <g fill="none" stroke-linecap="round" id="lines"></g>
+ <!-- glows / points -->
+ <g id="glows"></g>
+ <circle id="leadG" cx="1341" cy="92" r="130" fill="url(#gB)" opacity="0"/>
+ <circle id="leadP" cx="1341" cy="92" r="9" style="fill:var(--gold)" opacity="0"/>
+ <g id="photons"></g>
+ <!-- labels -->
+ <g id="labels"></g>
+</g>
+</svg>
+<script>
+{
+const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const mk=(tag,at,par)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e;};
+const C=[1028,92],LEAD=[1341,92],STEM_Y=238,DUR=9;
+const PTS=[[154,189],[429,160],[699,142]];
+const CURVES=[
+ {d:`M154 189 C 520 80, 860 12, 1028 92`,g:'l0',w:2.3,t:[.75,2.15]},
+ {d:`M429 160 C 720 104, 920 62, 1028 92`,g:'l1',w:2.7,t:[1.75,3.0]},
+ {d:`M699 142 C 860 150, 950 110, 1028 92`,g:'l2',w:3.1,t:[2.75,3.75]}];
+const STAGES=[
+ ['FOUNDATION',['라이팅 실무 기반 구축']],
+ ['REFINEMENT',['제작 역량과 표현력 발전']],
+ ['DEVELOPMENT',['주도적인 라이팅 비주얼 개발']],
+ ['TRANSITION',['게임 라이팅으로의 전환','및 기술적 확장']],
+ ['LEADERSHIP',['아트 · 기술 · 제작 통합 리딩']]];
+const LX=[154,429,699,1016,1341],LT=[.4,1.4,2.4,3.8,5.3],ST=[.35,1.35,2.35,3.6,5.25],PT=[.3,1.3,2.3];
+const STOP=[[154,198],[429,169],[699,151],[1016,147],[1341,104]];
+
+const ease=x=>{x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)};
+const prog=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+
+// build
+const stems=STOP.map(([x,y],i)=>{const g=mk('g',{class:i===4?'lead':''},$('stems'));
+ return{l:mk('line',{class:'stem',x1:x,y1:y,x2:x,y2:y},g),d:mk('circle',{class:'stemdot',cx:x,cy:STEM_Y,r:2.6,opacity:0},g),x,y};});
+const lines=CURVES.map(c=>{const b=mk('path',{d:c.d,stroke:`url(#${c.g})`,'stroke-width':c.w+1,pathLength:1,'stroke-dasharray':'1 1','stroke-dashoffset':1},$('blm'));
+ const p=mk('path',{d:c.d,stroke:`url(#${c.g})`,'stroke-width':c.w,pathLength:1,'stroke-dasharray':'1 1','stroke-dashoffset':1},$('lines'));return{b,p};});
+const beamB=mk('line',{x1:C[0],y1:C[1],x2:C[0],y2:C[1],style:'stroke:var(--gold)','stroke-width':4.2},$('blm'));
+const beam=mk('line',{x1:C[0],y1:C[1],x2:C[0],y2:C[1],style:'stroke:var(--gold)','stroke-width':3.2},$('lines'));
+const pg=PTS.map(([x,y])=>mk('circle',{cx:x,cy:y,r:30,fill:'url(#gS)',opacity:0},$('glows')));
+const pp=PTS.map(([x,y])=>mk('circle',{cx:x,cy:y,r:7,class:'pt',opacity:0},$('glows')));
+const heads=[0,1,2,3].map(()=>mk('circle',{r:30,fill:'url(#gS)',opacity:0},$('glows')));
+const phot=[0,1,2,3].map(()=>mk('circle',{r:26,fill:'url(#gS)',opacity:0},$('photons')));
+const labels=STAGES.map(([t,s],i)=>{const g=mk('g',{class:i===4?'lead':'',opacity:0},$('labels'));
+ const tt=mk('text',{class:'t',x:LX[i],y:266,'text-anchor':'middle','dominant-baseline':'middle'},g);tt.textContent=t;
+ s.forEach((line,j)=>{const e=mk('text',{class:'s',x:LX[i],y:302+j*22,'text-anchor':'middle'},g);e.textContent=line;});return g;});
+const sh=[$('sh0'),$('sh1'),$('sh2')];
+const lens=lines.map(l=>l.p.getTotalLength());
+
+function render(t){
+ stems.forEach((s,i)=>{const k=ease(prog(t,ST[i],ST[i]+.4));s.l.setAttribute('y2',s.y+(STEM_Y-s.y)*k);s.d.setAttribute('opacity',k>.95?.9:0);});
+ PTS.forEach((p,i)=>{const a=ease(prog(t,PT[i],PT[i]+.4));pp[i].setAttribute('opacity',a);pg[i].setAttribute('opacity',a*.85);});
+ let h=0;
+ CURVES.forEach((c,i)=>{const k=ease(prog(t,c.t[0],c.t[1]));lines[i].p.setAttribute('stroke-dashoffset',1-k);lines[i].b.setAttribute('stroke-dashoffset',1-k);
+  if(k>0&&k<1){const q=lines[i].p.getPointAtLength(lens[i]*k);heads[h].setAttribute('cx',q.x);heads[h].setAttribute('cy',q.y);heads[h++].setAttribute('opacity',.9);}});
+ const kb=ease(prog(t,4.35,5.25)),bx=C[0]+(LEAD[0]-C[0])*kb;beam.setAttribute('x2',bx);beamB.setAttribute('x2',bx);
+ if(kb>0&&kb<1){heads[h].setAttribute('cx',bx);heads[h].setAttribute('cy',C[1]);heads[h++].setAttribute('opacity',.9);}
+ for(;h<4;h++)heads[h].setAttribute('opacity',0);
+ const gp=ease(prog(t,3.5,4.2));$('pglow').setAttribute('opacity',gp*(.85+.15*Math.sin(t*2)));
+ const gf=ease(prog(t,5.2,5.8)),burst=1+.35*Math.exp(-Math.pow((t-5.45)/.25,2)),br=t>6?1+.08*Math.sin((t-5.4)*2.2):1;
+ $('leadG').setAttribute('opacity',Math.min(1,gf*burst*br));$('leadG').setAttribute('r',130*(1+.12*(burst-1)));
+ $('leadP').setAttribute('opacity',ease(prog(t,5.2,5.5)));
+ // photons: each line independently into the prism, then out to LEADERSHIP
+ [6.0,6.25,6.5].forEach((s,i)=>{const k=prog(t,s,s+1);if(k>0&&k<1){const q=lines[i].p.getPointAtLength(lens[i]*ease(k));
+   phot[i].setAttribute('cx',q.x);phot[i].setAttribute('cy',q.y);phot[i].setAttribute('opacity',Math.sin(k*Math.PI)*.95);}else phot[i].setAttribute('opacity',0);});
+ {const k=prog(t,7.4,8.1);if(k>0&&k<1){phot[3].setAttribute('cx',C[0]+(LEAD[0]-C[0])*ease(k));phot[3].setAttribute('cy',C[1]);phot[3].setAttribute('opacity',Math.sin(k*Math.PI));}else phot[3].setAttribute('opacity',0);}
+ labels.forEach((g,i)=>{const a=ease(prog(t,LT[i],LT[i]+.5));g.setAttribute('opacity',a);g.setAttribute('transform',`translate(0 ${(1-a)*8})`);});
+ // shimmer across LEADERSHIP
+ let sp=-1;for(const s of [5.8,7.6]){const k=prog(t,s,s+.9);if(k>0&&k<1)sp=ease(k);}
+ const c=sp<0?-1:-.2+1.4*sp;[c-.12,c,c+.12].forEach((o,i)=>sh[i].setAttribute('offset',Math.max(0,Math.min(1,o))));
+ $('anim').setAttribute('opacity',1-ease(prog(t,DUR-.6,DUR-.05)));
+}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){render(6.95);}
+else{let t0=null;const tick=ts=>{if(t0===null)t0=ts;render(((ts-t0)/1000)%DUR);requestAnimationFrame(tick);};
+ const go=()=>requestAnimationFrame(tick);document.fonts?document.fonts.ready.then(go):go();}
+}
+</script>
+</body>
+</html>
