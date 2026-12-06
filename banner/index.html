@@ -36,17 +36,22 @@ html,body{height:100%;overflow:hidden;background:transparent!important}
 .cc-dt{font-size:18px!important;margin-top:0!important}.cc-ti{font:700 30px/1.2 'Noto Sans KR','Space Grotesk',sans-serif!important;margin-top:6px!important;letter-spacing:-.01em!important}
 html.mob .hero-in .wrap{grid-template-columns:1fr!important;row-gap:46px!important}
 html.mob .cc{width:100%!important;height:auto!important}
-html.mob .cc-x{grid-template-columns:1fr!important;gap:14px!important;min-height:178px;margin:16px 0 4px;align-content:start!important;align-items:start!important}
+html.mob .cc-x{grid-template-columns:1fr!important;gap:14px!important;min-height:236px;margin:16px 0 4px;align-content:start!important;align-items:start!important}
 html.mob .cc-hr{display:none!important}
 .cc{z-index:0;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .cc::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;background:linear-gradient(160deg,rgba(52,62,82,.6),rgba(30,36,52,.68));-webkit-backdrop-filter:blur(16px) saturate(.75);backdrop-filter:blur(16px) saturate(.75);transform:translateZ(0)}
 .cc-x,.cc-tr,.cc-lb{will-change:opacity;transform:translateZ(0)}.cc-d,.cc-mv{will-change:transform}
-.cc-ghost{position:absolute!important;margin:0!important;pointer-events:none;animation:ccOut .55s ease forwards}
-.cc-in>*{animation:ccIn .55s ease both}
+.cc-out>*{animation:ccOut .24s ease-in forwards}
+.cc-in>*{animation:ccIn .42s ease-out both}
 @keyframes ccOut{from{opacity:1}to{opacity:0}}@keyframes ccIn{from{opacity:0}to{opacity:1}}
+.cc-role{display:block;margin-top:8px;font:600 26px/1.25 'Space Grotesk','Noto Sans KR',sans-serif;color:#DAD8D3;letter-spacing:0}
+.cc-co2{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:14px;margin-top:6px}
+.cc-co2 b{font:700 42px/1.15 'Noto Sans KR',sans-serif;color:#F5F3EE;letter-spacing:-.02em}
+.cc-co2 i{font:300 26px/1 'Space Grotesk',sans-serif;font-style:normal;color:#9EA1A8;position:relative;top:-3px}
+.cc-co2 em{font:400 27px/1.15 'Space Grotesk',sans-serif;font-style:normal;color:#D6D8DD;letter-spacing:.02em}
 .cc-ro{font:500 22px/1.2 'Space Grotesk',sans-serif;color:#E4E2DC;letter-spacing:0}
 .cc-cn{display:block;margin-top:7px;font:500 17px/1.3 'Space Grotesk',sans-serif;letter-spacing:.12em;color:#C3C6CD}
-.cc-kw b{display:block;font:700 18px/1.45 'Noto Sans KR',sans-serif;color:#F2F0EB;letter-spacing:-.01em}.cc-kw span{display:block;margin-top:8px;font:400 15px/1.45 'Space Grotesk','Noto Sans KR',sans-serif;color:#AEB2BA}
+.cc-kw b{display:block;font:700 20px/1.45 'Noto Sans KR',sans-serif;color:#F2F0EB;letter-spacing:-.01em}.cc-kw span{display:block;margin-top:8px;font:400 16px/1.45 'Space Grotesk','Noto Sans KR',sans-serif;color:#AEB2BA}
 .cc-hr{margin-top:12px!important}
 .cc-kw{white-space:nowrap;font-size:14px!important;line-height:1.7!important}
 .cc-tr{margin-top:14px!important;flex-direction:row-reverse}.cc-lb{flex-direction:row-reverse}.cc-dim{left:0!important;right:auto!important;border-radius:4px 0 0 4px!important}.cc-lb{margin-top:8px!important;font-size:11px!important}
@@ -209,14 +214,13 @@ function paint(A,B,lt){optic(A.f+(B.f-A.f)*lt);
 function mv(i){}
 function mvc(x){const r=1-x/5,p=`calc(${r*100}% + ${7-14*r}px)`;$('ccM').style.left=p;$('ccDim').style.width=p;}
 function show(i){
-  /* switch the moment the marker touches the point: old text cross-fades out while the new one fades in (no blank frame) */
-  if(i===shown)return;const first=shown<0;shown=i;const k=K[i],x=$('ccX');
-  if(!first&&x.textContent.trim()){const g=x.cloneNode(true);g.removeAttribute('id');g.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
-    g.classList.add('cc-ghost');g.style.left=x.offsetLeft+'px';g.style.top=x.offsetTop+'px';g.style.width=x.offsetWidth+'px';g.style.setProperty('height',x.offsetHeight+'px','important');g.style.setProperty('min-height','0','important');
-    cc.appendChild(g);g.addEventListener('animationend',()=>g.remove());setTimeout(()=>g.remove(),900);}
-  $('ccD').textContent=k.d;$('ccT').innerHTML=`${k.t}<span class="cc-ro"> · ${k.r}</span><span class="cc-cn">${k.cn}</span>`;$('ccK').innerHTML=`<b>${k.ko}</b><span>${k.en}</span>`;
+  /* switch when the marker touches the point: old text fades out, then the new text fades in (never overlapping) */
+  if(i===shown)return;const first=shown<0;shown=i;const k=K[i],x=$('ccX');clearTimeout(ft);
   dots.forEach((d,j)=>{d.classList.toggle('now',j===i);d.classList.toggle('lit',j<=i);});
-  x.classList.remove('cc-in');void x.offsetWidth;x.classList.add('cc-in');
+  const put=()=>{$('ccD').textContent=k.d;$('ccT').innerHTML=`<span class="cc-role">${k.r}</span><span class="cc-co2"><b>${k.t}</b><i>|</i><em>${k.cn}</em></span>`;$('ccK').innerHTML=`<b>${k.ko}</b><span>${k.en}</span>`;
+    x.classList.remove('cc-out');x.classList.remove('cc-in');void x.offsetWidth;x.classList.add('cc-in');};
+  if(first||!x.textContent.trim()){put();return;}
+  x.classList.remove('cc-in');x.classList.add('cc-out');ft=setTimeout(put,240);
 }
 /* constant speed, then a gentle C1 ease-out over the last 20% so the sun and marker settle instead of stopping dead */
 const U0=.8,EA=1/(1-(1-U0)/2),easeEnd=u=>u<U0?EA*u:EA*U0+EA*(u-U0)-EA/(2*(1-U0))*(u-U0)*(u-U0);
