@@ -104,8 +104,8 @@ html,body{height:100%;overflow:hidden;background:transparent!important}
 <div style="margin-bottom:22px;font:700 clamp(18px,2.2vw,24px)/1.2 'Space Grotesk',sans-serif;letter-spacing:0.156em;color:#E6AE5C;text-shadow:0 1px 14px rgba(0,0,0,.35)">LEAD LIGHTING ARTIST</div>
 <h1 class="name"><span class="n1">SHIYE</span><span id="nO">O</span><span class="n1b">N</span><br><span class="n2">BAEK</span></h1>
 <div class="hl" aria-hidden="true"></div>
-<p style="margin:0;font-size:clamp(19px,2.3vw,28px);line-height:1.5;color:#ECEAE4;font-weight:400;letter-spacing:0.012em">빛을 만드는 일에서, 빛의 기준을 만드는 일까지</p>
-<p style="margin:8px 0 0;font-size:15px;color:var(--mut);letter-spacing:0.036em">Real-time Lighting · Game &amp; Animation</p>
+<p style="margin:0;font-size:clamp(19px,2.3vw,28px);line-height:1.5;color:#ECEAE4;font-weight:400;letter-spacing:0.012em">빛을 따라 걸어온 시간, 빛의 방향을 이끄는 오늘</p>
+<p style="margin:8px 0 0;font-size:15px;color:var(--mut);letter-spacing:0.036em">From Following the Light to Guiding Its Direction</p>
 </div>
 <div class="cc" aria-live="polite">
 <div class="cc-e"><span>CAREER JOURNEY</span><i aria-hidden="true"></i></div>
@@ -205,7 +205,7 @@ function show(i){
 }
 function tick(ts){
   /* one continuous rise: sun and panel marker move at the same constant speed, then fade and restart */
-  if(t0===null)t0=ts;now=ts;const IN=900,F=8000,FL=380,HD=500,OUT=1000,c=(ts-t0)%(IN+F+FL+HD+OUT);let x,fo,fl=0;
+  if(t0===null)t0=ts;now=ts;const IN=900,F=8200,FL=380,HD=500,OUT=1000,c=(ts-t0)%(IN+F+FL+HD+OUT);let x,fo,fl=0;
   if(c<IN){x=0;fo=1-c/IN;}
   else if(c<IN+F){x=5*(c-IN)/F;fo=0;}
   else if(c<IN+F+FL){x=5;fo=0;fl=Math.sin(Math.PI*(c-IN-F)/FL);}
