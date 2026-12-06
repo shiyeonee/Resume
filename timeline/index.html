@@ -14,7 +14,7 @@
 html,body{margin:0;height:100%;background:var(--bg)!important;overflow:hidden}
 body{display:flex;align-items:center;justify-content:center}
 svg{display:block;width:100%;height:100%;max-height:100vh}
-.t{font:700 calc(26px * var(--k,1)) 'Space Grotesk','Noto Sans KR',sans-serif;letter-spacing:.06em;fill:var(--ink)}
+.t{font:700 calc(26px * var(--kt,1)) 'Space Grotesk','Noto Sans KR',sans-serif;letter-spacing:.06em;fill:var(--ink)}
 .s{font:500 calc(15.5px * var(--k,1)) 'Noto Sans KR',sans-serif;fill:var(--sub);letter-spacing:-.01em}
 .lead .t{fill:url(#shine)}.lead .s{fill:var(--acc)}
 .stem{stroke:var(--stem);stroke-width:calc(1.3px * var(--k,1))}.stemdot{fill:var(--stem)}
@@ -99,7 +99,7 @@ const labels=STAGES.map(([t],i)=>{const g=mk('g',{class:i===4?'lead':'',opacity:
    sub lines wrap, and the size is capped where neighbouring labels would touch */
 const sv=$('sv'),root=document.documentElement;
 let ROW=[0,0,0,0,0];
-function setText(k,wrap,stag){root.style.setProperty('--k',k);
+function setText(k,wrap,stag){root.style.setProperty('--k',k);root.style.setProperty('--kt',1+(k-1)*.7);
  const dy=stag?Math.round((34+21+22)*k+26):0;ROW=labels.map((_,i)=>stag&&i%2?dy:0);
  labels.forEach((g,i)=>{const y0=266+ROW[i];g._t.setAttribute('y',y0);g._s.forEach(e=>e.remove());
   g._s=(wrap?STAGES[i][2]:STAGES[i][1]).map((line,j)=>{
@@ -126,9 +126,9 @@ function render(t){
  stems.forEach((s,i)=>{const k=ease(prog(t,ST[i],ST[i]+.4));s.l.setAttribute('y2',s.y+(s.ty-s.y)*k);s.d.setAttribute('opacity',k>.95?.9:0);});
  PTS.forEach((p,i)=>{const a=ease(prog(t,PT[i],PT[i]+.4));pp[i].setAttribute('opacity',a);pg[i].setAttribute('opacity',a);});
  let h=0;
- CURVES.forEach((c,i)=>{const k=ease(prog(t,c.t[0],c.t[1]));lines[i].p.setAttribute('stroke-dashoffset',1-k);lines[i].b.setAttribute('stroke-dashoffset',1-k);
+ CURVES.forEach((c,i)=>{const k=ease(prog(t,c.t[0],c.t[1]));lines[i].p.setAttribute('stroke-dashoffset',1-k);lines[i].p.style.visibility=k>0?'visible':'hidden';lines[i].b.setAttribute('stroke-dashoffset',1-k);
   if(k>0&&k<1){const q=lines[i].p.getPointAtLength(lens[i]*k);heads[h].setAttribute('cx',q.x);heads[h].setAttribute('cy',q.y);heads[h++].setAttribute('opacity',.9);}});
- const kb=ease(prog(t,4.35,5.25)),bx=C[0]+(LEAD[0]-C[0])*kb;beam.setAttribute('x2',bx);beamB.setAttribute('x2',bx);
+ const kb=ease(prog(t,4.35,5.25)),bx=C[0]+(LEAD[0]-C[0])*kb;beam.setAttribute('x2',bx);beam.style.visibility=kb>0?'visible':'hidden';beamB.setAttribute('x2',bx);
  if(kb>0&&kb<1){heads[h].setAttribute('cx',bx);heads[h].setAttribute('cy',C[1]);heads[h++].setAttribute('opacity',.9);}
  for(;h<4;h++)heads[h].setAttribute('opacity',0);
  const gp=ease(prog(t,3.5,4.2));$('pglow').setAttribute('opacity',gp*(.85+.15*Math.sin(t*2)));
