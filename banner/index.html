@@ -240,12 +240,12 @@ function fit(){oInk();const R=document.documentElement,VW=innerWidth,VH=innerHei
   else{hero.style.removeProperty('width');hero.style.removeProperty('height');
   const W=hero.clientWidth,Hh=hero.clientHeight;
   /* fixed banner ratio; on narrow screens the content band takes more of the height (text reads larger, same proportions) */
-  const t=Math.min(1,Math.max(0,(1100-W)/600)),top=.35-.2*t,bot=.93+.03*t,bxp=.023+.012*t;
+  const t=Math.min(1,Math.max(0,(1100-W)/600)),top=.35-.2*t,bot=.93+.03*t,bxp=.023+.012*t,t2=Math.min(1,Math.max(0,(1400-W)/760)),pl=.5-.1*t2;
   {const bx=W*bxp,bw=W*(1-2*bxp),by0=Hh*top,bh=Hh*(bot-top);
     hin.style.width='1760px';fitPanel();h=hin.offsetHeight;s=bh/h;sw=bw/s;
     if(sw<1300){sw=1300;s=bw/1300;}
     hin.style.width=sw+'px';fitPanel();h=hin.offsetHeight;s=Math.min(s,bh/h);
-    {const pw=(W*(1-bxp-.5))/s;hin.style.setProperty('--pw',pw+'px');cc.style.setProperty('--pw',pw+'px');}
+    {const pw=(W*(1-bxp-pl))/s;hin.style.setProperty('--pw',pw+'px');cc.style.setProperty('--pw',pw+'px');}
     tx=bx+(bw-sw*s)/2;ty=by0+bh-h*s;}
   }
   R.style.setProperty('--s',s);hin.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;G.S=s;
