@@ -40,7 +40,7 @@ svg{display:block;width:100%;height:100%;max-height:100vh}
 </defs>
 
 <!-- prism: always in place -->
-<polygon points="1016,22 956,146 1076,146" style="fill:var(--prf);stroke:var(--prs)" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon id="prism" points="1016,22 956,146 1076,146" style="fill:var(--prf);stroke:var(--prs)" stroke-width="2.2" stroke-linejoin="round"/>
 <circle id="pglow" cx="1022" cy="100" r="80" fill="url(#gP)" opacity="0"/>
 
 <g id="anim">
@@ -143,7 +143,10 @@ function render(t){
  // shimmer across LEADERSHIP
  let sp=-1;for(const s of [5.8,7.6]){const k=prog(t,s,s+.9);if(k>0&&k<1)sp=ease(k);}
  const c=sp<0?-1:-.2+1.4*sp;[c-.12,c,c+.12].forEach((o,i)=>sh[i].setAttribute('offset',Math.max(0,Math.min(1,o))));
- $('anim').setAttribute('opacity',1-ease(prog(t,DUR-.6,DUR-.05)));
+ /* ending: prism and light fade out together, slowly; the prism eases back in as the next loop starts */
+ const out=1-Math.pow(prog(t,DUR-1.4,DUR-.1),1.6);
+ $('anim').setAttribute('opacity',out);$('pglow').setAttribute('opacity',(+$('pglow').getAttribute('opacity'))*out);
+ $('prism').setAttribute('opacity',out*ease(prog(t,0,.6)));
 }
 const qt=new URLSearchParams(location.search).get('t');
 if(qt!==null){const go=()=>{fit();render(+qt);};document.fonts?document.fonts.ready.then(go):go();}
