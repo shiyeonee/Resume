@@ -178,12 +178,12 @@ function light(x,y,d){
 }
 /* career sunrise: each career point is a moment of the day, the present is noon. loops */
 const K=[
- {f:0,d:'2016.05 — 2018.10',t:'투바앤',r:'Junior Lighting Artist',cn:'tubaN',ko:'라이팅 제작 역량의 기반 구축',en:'Lighting Production Foundations',sky:['#141a36','#5a3f63','#d98a8a'],x:10,yy:84,col:'#ff9a5a',gl:.45,gr:'#0b0d14'},
- {f:0.2,d:'2019.05 — 2020.04',t:'퍼니플럭스',r:'Lighting Artist',cn:'FunnyFlux',ko:'제작 경험과 시각적 표현력 확장',en:'Production &amp; Artistic Growth',sky:['#2e3766','#c97a5e','#f6a85a'],x:22,yy:60,col:'#ffcf9a',gl:.55,gr:'#141a24'},
- {f:0.4,d:'2020.05 — 2021.12',t:'밀리언볼트',r:'Lighting Artist',cn:'MILLIONVOLT',ko:'비주얼 콘셉트의 3D 구현 및 라이팅 제작 체계 설계',en:'2D-to-3D Visual Development &amp; Workflow Design',sky:['#3d5288','#e0a070','#f7c27a'],x:32,yy:38,col:'#ffe8c4',gl:.6,gr:'#131824'},
- {f:0.6,d:'2022.06 — 2023.11',t:'앤유',r:'Lighting Artist / Lighting Part Lead',cn:'NYOU',ko:'게임 라이팅으로의 전환 및 기술적 역량 확장',en:'Game Lighting &amp; Technical Expansion',sky:['#3a5d96','#c7b6a4','#e6caa6'],x:41,yy:22,col:'#fff4e0',gl:.7,gr:'#141a26'},
+ {f:0,d:'2016.05 — 2018.10',t:'투바앤',r:'Junior Lighting Artist',cn:'tubaN',ko:'라이팅 제작 역량의 기반 구축',en:'Building a Foundation in Lighting Production',sky:['#141a36','#5a3f63','#d98a8a'],x:10,yy:84,col:'#ff9a5a',gl:.45,gr:'#0b0d14'},
+ {f:0.2,d:'2019.05 — 2020.04',t:'퍼니플럭스',r:'Lighting Artist',cn:'FunnyFlux',ko:'제작 경험과 시각적 표현력 확장',en:'Expanding Production Experience &amp; Artistic Expression',sky:['#2e3766','#c97a5e','#f6a85a'],x:22,yy:60,col:'#ffcf9a',gl:.55,gr:'#141a24'},
+ {f:0.4,d:'2020.05 — 2021.12',t:'밀리언볼트',r:'Lighting Artist',cn:'MILLIONVOLT',ko:'라이팅 제작에서 비주얼 개발로의 역량 확장',en:'From Lighting Production to Visual Development',sky:['#3d5288','#e0a070','#f7c27a'],x:32,yy:38,col:'#ffe8c4',gl:.6,gr:'#131824'},
+ {f:0.6,d:'2022.06 — 2023.11',t:'앤유',r:'Lighting Artist / Lighting Part Lead',cn:'NYOU',ko:'게임 라이팅 아티스트로의 전환 및 기술적 역량 확장',en:'Transition to Game Lighting &amp; Technical Growth',sky:['#3a5d96','#c7b6a4','#e6caa6'],x:41,yy:22,col:'#fff4e0',gl:.7,gr:'#141a26'},
  {f:0.8,d:'2023.11 — 2026.01',t:'넥슨게임즈',r:'Lighting Artist',cn:'NEXON GAMES',ko:'게임 라이팅 전문성 심화',en:'Real-time Lighting Specialization',sky:['#2d5592','#86a4c8','#a9bdd6'],x:46,yy:15,col:'#fff8ea',gl:.85,gr:'#141a26'},
- {f:1,d:'2026.02 — PRESENT',t:'넥슨게임즈',r:'Lead Lighting Artist',cn:'NEXON GAMES',ko:'아트·기술·제작 전반의 통합 리딩',en:'Artistic, Technical &amp; Production Leadership',sky:['#26508c','#6e98c8','#8fb0d8'],x:50,yy:10,col:'#fffdf6',gl:1,gr:'#141a26'}];
+ {f:1,d:'2026.02 — PRESENT',t:'넥슨게임즈',r:'Lead Lighting Artist',cn:'NEXON GAMES',ko:'아트·기술·제작 전반의 통합 리딩',en:'Integrated Artistic, Technical &amp; Production Leadership',sky:['#26508c','#6e98c8','#8fb0d8'],x:50,yy:10,col:'#fffdf6',gl:1,gr:'#141a26'}];
 const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>{const A=hx(a),B=hx(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')+')'};
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const dots=[...document.querySelectorAll('.cc-d')],sun=$('sun');
