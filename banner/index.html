@@ -41,6 +41,7 @@ html.mob .cc-hr{display:none!important}
 .cc{z-index:0;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .cc::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;background:linear-gradient(160deg,rgba(52,62,82,.6),rgba(30,36,52,.68));-webkit-backdrop-filter:blur(16px) saturate(.75);backdrop-filter:blur(16px) saturate(.75);transform:translateZ(0)}
 .cc-x,.cc-tr,.cc-lb{will-change:opacity;transform:translateZ(0)}.cc-d,.cc-mv{will-change:transform}
+.cc-x.fade{opacity:0!important;transition:none!important}
 .cc-ro{font:500 22px/1.2 'Space Grotesk',sans-serif;color:#E4E2DC;letter-spacing:0}
 .cc-cn{display:block;margin-top:7px;font:500 17px/1.3 'Space Grotesk',sans-serif;letter-spacing:.12em;color:#C3C6CD}
 .cc-kw b{display:block;font:700 18px/1.45 'Noto Sans KR',sans-serif;color:#F2F0EB;letter-spacing:-.01em}.cc-kw span{display:block;margin-top:8px;font:400 15px/1.45 'Space Grotesk','Noto Sans KR',sans-serif;color:#AEB2BA}
@@ -206,9 +207,11 @@ function paint(A,B,lt){optic(A.f+(B.f-A.f)*lt);
 function mv(i){}
 function mvc(x){const r=1-x/5,p=`calc(${r*100}% + ${7-14*r}px)`;$('ccM').style.left=p;$('ccDim').style.width=p;}
 function show(i){
-  if(i===shown)return;shown=i;const k=K[i],x=$('ccX');
-  x.classList.add('fade');clearTimeout(ft);mv(i);
-  ft=setTimeout(()=>{$('ccD').textContent=k.d;$('ccT').innerHTML=`${k.t}<span class="cc-ro"> · ${k.r}</span><span class="cc-cn">${k.cn}</span>`;$('ccK').innerHTML=`<b>${k.ko}</b><span>${k.en}</span>`;x.classList.remove('fade');dots.forEach((d,j)=>{d.classList.toggle('now',j===i);d.classList.toggle('lit',j<=i);});},300);
+  /* swap exactly when the marker reaches the point: old text stays until then, new text fades in */
+  if(i===shown)return;shown=i;const k=K[i],x=$('ccX');clearTimeout(ft);
+  $('ccD').textContent=k.d;$('ccT').innerHTML=`${k.t}<span class="cc-ro"> · ${k.r}</span><span class="cc-cn">${k.cn}</span>`;$('ccK').innerHTML=`<b>${k.ko}</b><span>${k.en}</span>`;
+  dots.forEach((d,j)=>{d.classList.toggle('now',j===i);d.classList.toggle('lit',j<=i);});
+  x.classList.add('fade');void x.offsetWidth;x.classList.remove('fade');
 }
 /* constant speed, then a gentle C1 ease-out over the last 20% so the sun and marker settle instead of stopping dead */
 const U0=.8,EA=1/(1-(1-U0)/2),easeEnd=u=>u<U0?EA*u:EA*U0+EA*(u-U0)-EA/(2*(1-U0))*(u-U0)*(u-U0);
@@ -222,7 +225,7 @@ function tick(ts){
   else{x=5;fo=(c-IN-F-FL-HD)/OUT;}
   const sg=Math.min(4,Math.floor(x)),lt=x-sg;paint(K[sg],K[sg+1],lt);
   {const k=Math.min(1,Math.max(0,(c-IN-F)/180)),fi=c<IN?c/IN:1;$('nO').style.opacity=(1-k)*fi;}
-  const ps=c<IN?0:Math.min(5,Math.floor(5*easeEnd(Math.min(1,(c-IN+300)/F))+1e-9));cc.style.setProperty('--po',1-fo);show(ps);mvc(x);
+  const ps=c<IN?0:Math.min(5,Math.floor(x+1e-9));cc.style.setProperty('--po',1-fo);show(ps);mvc(x);
   $('hfade').style.opacity=fo;sun.style.filter=fl?`brightness(${1+.5*fl})`:'';
   if(fl){const S2=Sv();sun.style.boxShadow+=`,0 0 ${70*S2*fl}px ${14*S2*fl}px rgba(255,246,220,${.6*fl})`;}
   requestAnimationFrame(tick);
