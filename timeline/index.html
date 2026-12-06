@@ -35,13 +35,13 @@ svg{display:block;width:100%;height:100%;max-height:100vh}
  <linearGradient id="shine" gradientUnits="userSpaceOnUse" x1="1180" y1="0" x2="1500" y2="0">
   <stop offset="0" style="stop-color:var(--acc)"/><stop id="sh0" offset="0" style="stop-color:var(--acc)"/><stop id="sh1" offset="0" style="stop-color:var(--accs)"/><stop id="sh2" offset="0" style="stop-color:var(--acc)"/><stop offset="1" style="stop-color:var(--acc)"/></linearGradient>
  <radialGradient id="mCg"><stop offset=".35" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
- <mask id="mC" maskUnits="userSpaceOnUse" x="0" y="0" width="1500" height="600"><rect width="1500" height="600" fill="#fff"/><circle cx="1028" cy="92" r="34" fill="url(#mCg)"/></mask>
+ <mask id="mC" maskUnits="userSpaceOnUse" x="0" y="0" width="1500" height="600"><rect width="1500" height="600" fill="#fff"/><circle cx="1016" cy="105" r="34" fill="url(#mCg)"/></mask>
  <filter id="bloom" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
 </defs>
 
 <!-- prism: always in place -->
 <polygon id="prism" points="1016,22 956,146 1076,146" style="fill:var(--prf);stroke:var(--prs)" stroke-width="2.2" stroke-linejoin="round"/>
-<circle id="pglow" cx="1022" cy="100" r="80" fill="url(#gP)" opacity="0"/>
+<circle id="pglow" cx="1016" cy="105" r="80" fill="url(#gP)" opacity="0"/>
 
 <g id="anim">
  <!-- stems -->
@@ -51,8 +51,8 @@ svg{display:block;width:100%;height:100%;max-height:100vh}
  <g fill="none" stroke-linecap="round" id="lines"></g>
  <!-- glows / points -->
  <g id="glows" mask="url(#mC)"></g>
- <circle id="leadG" cx="1341" cy="92" r="130" fill="url(#gB)" opacity="0"/>
- <circle id="leadP" cx="1341" cy="92" r="9" style="fill:var(--gold)" opacity="0"/>
+ <circle id="leadG" cx="1341" cy="105" r="130" fill="url(#gB)" opacity="0"/>
+ <circle id="leadP" cx="1341" cy="105" r="9" style="fill:var(--gold)" opacity="0"/>
  <g id="photons" mask="url(#mC)"></g>
  <!-- labels -->
  <g id="labels"></g>
@@ -62,12 +62,12 @@ svg{display:block;width:100%;height:100%;max-height:100vh}
 {
 const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
 const mk=(tag,at,par)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e;};
-const C=[1028,92],LEAD=[1341,92],STEM_Y=238,DUR=9;
+const C=[1016,105],LEAD=[1341,105],STEM_Y=238,DUR=9;
 const PTS=[[154,189],[429,160],[699,142]];
 const CURVES=[
- {d:`M154 189 C 520 80, 860 12, 1028 92`,g:'l0',w:2.2,t:[.75,2.15]},
- {d:`M429 160 C 720 104, 920 62, 1028 92`,g:'l1',w:2.2,t:[1.75,3.0]},
- {d:`M699 142 C 860 150, 950 110, 1028 92`,g:'l2',w:2.2,t:[2.75,3.75]}];
+ {d:`M154 189 C 520 80, 850 20, 1016 105`,g:'l0',w:2.2,t:[.75,2.15]},
+ {d:`M429 160 C 720 104, 910 74, 1016 105`,g:'l1',w:2.2,t:[1.75,3.0]},
+ {d:`M699 142 C 850 150, 940 120, 1016 105`,g:'l2',w:2.2,t:[2.75,3.75]}];
 /* [title, wide-screen lines, narrow-screen lines] */
 const STAGES=[
  ['FOUNDATION',['라이팅 실무 기반 구축'],['라이팅 실무','기반 구축']],
@@ -76,7 +76,7 @@ const STAGES=[
  ['TRANSITION',['게임 라이팅으로의 전환','및 기술적 확장'],['게임 라이팅으로의','전환 및 기술적 확장']],
  ['LEADERSHIP',['아트 · 기술 · 제작 통합 리딩'],['아트 · 기술 · 제작','통합 리딩']]];
 const LX=[154,429,699,1016,1341],LT=[.4,1.4,2.4,3.8,5.3],ST=[.35,1.35,2.35,3.6,5.25],PT=[.3,1.3,2.3];
-const STOP=[[154,198],[429,169],[699,151],[1016,147],[1341,104]];
+const STOP=[[154,198],[429,169],[699,151],[1016,147],[1341,117]];
 
 const ease=x=>{x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)};
 const prog=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
