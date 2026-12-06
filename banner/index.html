@@ -212,7 +212,7 @@ function show(i){
 }
 function tick(ts){
   /* one continuous rise: sun and panel marker move at the same constant speed, then fade and restart */
-  if(t0===null)t0=ts;now=ts;const IN=900,F=8200,FL=380,HD=500,OUT=1000,c=(ts-t0)%(IN+F+FL+HD+OUT);let x,fo,fl=0;
+  if(t0===null)t0=ts;now=ts;const IN=900,F=8200,FL=380,HD=800,OUT=1000,c=(ts-t0)%(IN+F+FL+HD+OUT);let x,fo,fl=0;
   if(c<IN){x=0;fo=1-c/IN;}
   else if(c<IN+F){x=5*(c-IN)/F;fo=0;}
   else if(c<IN+F+FL){x=5;fo=0;fl=Math.sin(Math.PI*(c-IN-F)/FL);}
