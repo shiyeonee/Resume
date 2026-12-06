@@ -7,11 +7,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* transparent: sits on Notion light or dark. Mid-tone ink reads on both; colour scheme fine-tunes it */
-:root{--ink:#7E7C79;--sub:#8A8A8A;--stem:#8C8C8C;--acc:#BF8038;--accs:#F0BA70;--pt:#C6A470;--prf:rgba(140,146,180,.2);--prs:#8A8CA8;
+:root{color-scheme:light dark;--ink:#7E7C79;--sub:#8A8A8A;--stem:#8C8C8C;--acc:#BF8038;--accs:#F0BA70;--pt:#C6A470;--prf:rgba(140,146,180,.2);--prs:#8A8CA8;
  --c0:#9476CE;--c1:#628ECE;--c2:#CEA05C;--gold:#DE9840}
 @media (prefers-color-scheme:dark){:root{--ink:#A3A09A;--sub:#8F8D89;--stem:#6E6C69;--acc:#E0A050;--prf:rgba(150,156,200,.14);--prs:#8E90AE}}
 @media (prefers-color-scheme:light){:root{--ink:#6F6D69;--sub:#86847F;--stem:#A8A6A2;--acc:#B5762E;--prf:rgba(140,146,180,.16);--prs:#8C8EA8}}
-html,body{margin:0;height:100%;background:transparent;overflow:hidden}
+html,body{margin:0;height:100%;background:transparent!important;overflow:hidden}
 body{display:flex;align-items:center;justify-content:center}
 svg{display:block;width:100%;height:100%;max-height:100vh}
 .t{font:700 calc(26px * var(--k,1)) 'Space Grotesk','Noto Sans KR',sans-serif;letter-spacing:.06em;fill:var(--ink)}
