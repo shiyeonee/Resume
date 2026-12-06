@@ -7,10 +7,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* transparent: sits on Notion light or dark. Mid-tone ink reads on both; colour scheme fine-tunes it */
-:root{color-scheme:light dark;--ink:#7E7C79;--sub:#8A8A8A;--stem:#8C8C8C;--acc:#BF8038;--accs:#F0BA70;--pt:#C6A470;--prf:rgba(140,146,180,.2);--prs:#8A8CA8;
- --c0:#9476CE;--c1:#628ECE;--c2:#CEA05C;--gold:#DE9840}
-@media (prefers-color-scheme:dark){:root{--ink:#A3A09A;--sub:#8F8D89;--stem:#6E6C69;--acc:#E0A050;--prf:rgba(150,156,200,.14);--prs:#8E90AE}}
-@media (prefers-color-scheme:light){:root{--ink:#6F6D69;--sub:#86847F;--stem:#A8A6A2;--acc:#B5762E;--prf:rgba(140,146,180,.16);--prs:#8C8EA8}}
+/* palette after the reference: lavender / sky / gold beams, gold points with a soft halo, slate prism, light-grey labels.
+   default = mid-tones that read on both; dark and light schemes tune them */
+:root{color-scheme:light dark;--ink:#8A8C92;--sub:#8E9096;--stem:#8E9096;--acc:#C8913E;--accs:#F3CB86;--pt:#D9A85C;--halo:rgba(217,168,92,.3);
+ --prf:rgba(110,118,145,.28);--prs:#9AA2BC;--c0:#A88CEB;--c1:#689ED3;--c2:#D3A257;--gold:#D9A85C}
+@media (prefers-color-scheme:dark){:root{--ink:#E4E6EA;--sub:#A9ADB6;--stem:#6C707A;--acc:#E3B062;--accs:#FFE2AE;--pt:#E0AE60;--halo:rgba(224,174,96,.26);
+ --prf:rgba(96,106,132,.45);--prs:#B8C0D8;--c0:#B39BF2;--c1:#70A7DA;--c2:#D9A75B;--gold:#E0AE60}}
+@media (prefers-color-scheme:light){:root{--ink:#4E5057;--sub:#73767D;--stem:#B4B7BE;--acc:#B97F2C;--accs:#E9B866;--pt:#D29B48;--halo:rgba(210,155,72,.24);
+ --prf:rgba(96,106,132,.16);--prs:#8C94AE;--c0:#9474E2;--c1:#4F8CC6;--c2:#C9933F;--gold:#D29B48}}
 html,body{margin:0;height:100%;background:transparent!important;overflow:hidden}
 body{display:flex;align-items:center;justify-content:center}
 svg{display:block;width:100%;height:100%;max-height:100vh}
@@ -29,9 +33,9 @@ svg{display:block;width:100%;height:100%;max-height:100vh}
  <radialGradient id="gS"><stop offset="0" stop-color="#D6A05A" stop-opacity=".55"/><stop offset="1" stop-color="#D6A05A" stop-opacity="0"/></radialGradient>
  <radialGradient id="gB"><stop offset="0" stop-color="#DC9640" stop-opacity=".5"/><stop offset=".45" stop-color="#DC9640" stop-opacity=".16"/><stop offset="1" stop-color="#DC9640" stop-opacity="0"/></radialGradient>
  <radialGradient id="gP"><stop offset="0" stop-color="#AAA0D2" stop-opacity=".38"/><stop offset="1" stop-color="#AAA0D2" stop-opacity="0"/></radialGradient>
- <linearGradient id="l0" gradientUnits="userSpaceOnUse" x1="154" y1="0" x2="1028" y2="0"><stop offset="0" style="stop-color:var(--c0);stop-opacity:.7"/><stop offset=".8" style="stop-color:var(--c0)"/><stop offset="1" stop-color="#D6A05A"/></linearGradient>
- <linearGradient id="l1" gradientUnits="userSpaceOnUse" x1="429" y1="0" x2="1028" y2="0"><stop offset="0" style="stop-color:var(--c1);stop-opacity:.7"/><stop offset=".75" style="stop-color:var(--c1)"/><stop offset="1" stop-color="#D6A05A"/></linearGradient>
- <linearGradient id="l2" gradientUnits="userSpaceOnUse" x1="699" y1="0" x2="1028" y2="0"><stop offset="0" style="stop-color:var(--c2);stop-opacity:.75"/><stop offset="1" stop-color="#DA9C52"/></linearGradient>
+ <linearGradient id="l0" gradientUnits="userSpaceOnUse" x1="154" y1="0" x2="1028" y2="0"><stop offset="0" style="stop-color:var(--c0)"/><stop offset="1" style="stop-color:var(--c0)"/></linearGradient>
+ <linearGradient id="l1" gradientUnits="userSpaceOnUse" x1="429" y1="0" x2="1028" y2="0"><stop offset="0" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c1)"/></linearGradient>
+ <linearGradient id="l2" gradientUnits="userSpaceOnUse" x1="699" y1="0" x2="1028" y2="0"><stop offset="0" style="stop-color:var(--c2)"/><stop offset="1" style="stop-color:var(--c2)"/></linearGradient>
  <linearGradient id="shine" gradientUnits="userSpaceOnUse" x1="1180" y1="0" x2="1500" y2="0">
   <stop offset="0" style="stop-color:var(--acc)"/><stop id="sh0" offset="0" style="stop-color:var(--acc)"/><stop id="sh1" offset="0" style="stop-color:var(--accs)"/><stop id="sh2" offset="0" style="stop-color:var(--acc)"/><stop offset="1" style="stop-color:var(--acc)"/></linearGradient>
  <radialGradient id="mCg"><stop offset=".35" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
@@ -40,14 +44,14 @@ svg{display:block;width:100%;height:100%;max-height:100vh}
 </defs>
 
 <!-- prism: always in place -->
-<polygon points="1016,22 956,146 1076,146" style="fill:var(--prf);stroke:var(--prs)" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1016,22 956,146 1076,146" style="fill:var(--prf);stroke:var(--prs)" stroke-width="2.2" stroke-linejoin="round"/>
 <circle id="pglow" cx="1022" cy="100" r="80" fill="url(#gP)" opacity="0"/>
 
 <g id="anim">
  <!-- stems -->
  <g id="stems"></g>
  <!-- bloom copy + crisp lines -->
- <g mask="url(#mC)"><g filter="url(#bloom)" opacity=".7" fill="none" stroke-linecap="butt" id="blm"></g></g>
+ <g mask="url(#mC)"><g filter="url(#bloom)" opacity=".35" fill="none" stroke-linecap="butt" id="blm"></g></g>
  <g fill="none" stroke-linecap="butt" id="lines"></g>
  <!-- glows / points -->
  <g id="glows" mask="url(#mC)"></g>
@@ -65,9 +69,9 @@ const mk=(tag,at,par)=>{const e=document.createElementNS(NS,tag);for(const k in 
 const C=[1028,92],LEAD=[1341,92],STEM_Y=238,DUR=9;
 const PTS=[[154,189],[429,160],[699,142]];
 const CURVES=[
- {d:`M154 189 C 520 80, 860 12, 1028 92`,g:'l0',w:2.3,t:[.75,2.15]},
- {d:`M429 160 C 720 104, 920 62, 1028 92`,g:'l1',w:2.7,t:[1.75,3.0]},
- {d:`M699 142 C 860 150, 950 110, 1028 92`,g:'l2',w:3.1,t:[2.75,3.75]}];
+ {d:`M154 189 C 520 80, 860 12, 1028 92`,g:'l0',w:3.4,t:[.75,2.15]},
+ {d:`M429 160 C 720 104, 920 62, 1028 92`,g:'l1',w:2.6,t:[1.75,3.0]},
+ {d:`M699 142 C 860 150, 950 110, 1028 92`,g:'l2',w:2.6,t:[2.75,3.75]}];
 /* [title, wide-screen lines, narrow-screen lines] */
 const STAGES=[
  ['FOUNDATION',['라이팅 실무 기반 구축'],['라이팅 실무','기반 구축']],
@@ -88,8 +92,8 @@ const lines=CURVES.map(c=>{const b=mk('path',{d:c.d,stroke:`url(#${c.g})`,'strok
  const p=mk('path',{d:c.d,stroke:`url(#${c.g})`,'stroke-width':c.w,pathLength:1,'stroke-dasharray':'1 1','stroke-dashoffset':1},$('lines'));return{b,p};});
 const beamB=mk('line',{x1:C[0],y1:C[1],x2:C[0],y2:C[1],style:'stroke:var(--gold)','stroke-width':4.2},$('blm'));
 const beam=mk('line',{x1:C[0],y1:C[1],x2:C[0],y2:C[1],style:'stroke:var(--gold)','stroke-width':3.2},$('lines'));
-const pg=PTS.map(([x,y])=>mk('circle',{cx:x,cy:y,r:30,fill:'url(#gS)',opacity:0},$('glows')));
-const pp=PTS.map(([x,y])=>mk('circle',{cx:x,cy:y,r:7,class:'pt',opacity:0},$('glows')));
+const pg=PTS.map(([x,y])=>mk('circle',{cx:x,cy:y,r:15,style:'fill:var(--halo)',opacity:0},$('glows')));
+const pp=PTS.map(([x,y])=>mk('circle',{cx:x,cy:y,r:7.5,class:'pt',opacity:0},$('glows')));
 const heads=[0,1,2,3].map(()=>mk('circle',{r:30,fill:'url(#gS)',opacity:0},$('glows')));
 const phot=[0,1,2,3].map(()=>mk('circle',{r:26,fill:'url(#gS)',opacity:0},$('photons')));
 const labels=STAGES.map(([t],i)=>{const g=mk('g',{class:i===4?'lead':'',opacity:0},$('labels'));
@@ -124,7 +128,7 @@ const lens=lines.map(l=>l.p.getTotalLength());
 
 function render(t){
  stems.forEach((s,i)=>{const k=ease(prog(t,ST[i],ST[i]+.4));s.l.setAttribute('y2',s.y+(s.ty-s.y)*k);s.d.setAttribute('opacity',k>.95?.9:0);});
- PTS.forEach((p,i)=>{const a=ease(prog(t,PT[i],PT[i]+.4));pp[i].setAttribute('opacity',a);pg[i].setAttribute('opacity',a*.85);});
+ PTS.forEach((p,i)=>{const a=ease(prog(t,PT[i],PT[i]+.4));pp[i].setAttribute('opacity',a);pg[i].setAttribute('opacity',a);});
  let h=0;
  CURVES.forEach((c,i)=>{const k=ease(prog(t,c.t[0],c.t[1]));lines[i].p.setAttribute('stroke-dashoffset',1-k);lines[i].b.setAttribute('stroke-dashoffset',1-k);
   if(k>0&&k<1){const q=lines[i].p.getPointAtLength(lens[i]*k);heads[h].setAttribute('cx',q.x);heads[h].setAttribute('cy',q.y);heads[h++].setAttribute('opacity',.9);}});
